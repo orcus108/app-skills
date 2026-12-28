@@ -105,3 +105,7 @@ Some tactics that founders use are left out on purpose: bought followers, coordi
 Found something wrong or out of date? [Open an issue](https://github.com/orcus108/app-skills/issues) with a source.
 
 This is an independent project, not affiliated with Starter Story or Apple.
+
+## License
+
+[MIT](LICENSE)
