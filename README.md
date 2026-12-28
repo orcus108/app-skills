@@ -1,65 +1,107 @@
 # App skills
 
-Sixteen skills that help Claude work on an indie app, from finding an idea to selling it. Each has a workflow and an evidence file with links to the interviews behind it.
+16 skills that teach your AI agent how to build, launch and grow an indie app.
 
-## The skills
+Agents are good at writing code. They are worse at knowing what to charge, why trials don't convert, or whether an idea is worth building. These skills cover that part. They draw on 162 founder interviews, and each topic skill links to the videos behind its advice.
 
-| Stage | Skill | Use it for |
-| --- | --- | --- |
-| Start here | `indie-app-coach` | Finding what is holding the app back, and which skill to use |
-| Idea | `app-idea-validation` | Finding and testing ideas before building |
-| Build | `app-mvp-build` | Scope, stack and building with AI tools |
-| Build | `app-design-craft` | Look, feel and shareable moments |
-| Convert | `app-onboarding` | First launch, screen by screen |
-| Convert | `app-paywall-pricing` | Prices, plans, trials and paywall copy |
-| Release | `app-store-launch` | Store listing, keywords, App Review and ratings |
-| Release | `app-launch-campaign` | Waitlist, emails, launch day and founding offers |
-| Grow | `app-short-video` | TikTok, Reels and Shorts |
-| Grow | `app-creator-deals` | Influencers and UGC creators |
-| Grow | `app-paid-ads` | Ad readiness, budgets and campaigns |
-| Grow | `app-reddit-community` | First users from communities |
-| Grow | `app-search-seo` | Google, YouTube search and AI assistants |
-| Improve | `app-metrics-experiments` | Tracking, retention and A/B tests |
-| Improve | `app-user-feedback` | Interviews, reviews and what to build next |
-| Later | `app-exit` | One app or many, and selling |
+They are plain Markdown in the open [Agent Skills](https://agentskills.io) format, so they work with any agent that supports it.
 
 ## Install
 
-**Claude Code, for every project:**
-
 ```bash
-git clone https://github.com/orcus108/app-skills.git
-cd app-skills
-mkdir -p ~/.claude/skills && cp -R skills/* ~/.claude/skills/
+npx skills add orcus108/app-skills
 ```
 
-**Claude Code, for one project:** copy the folders into `.claude/skills/` inside that project.
+The [installer](https://github.com/vercel-labs/skills) lets you pick the skills and the agent. To install just one:
 
-**Claude app:** upload the files in `packages/` one at a time where you manage skills. Start with `indie-app-coach` and whichever one you need today.
+```bash
+npx skills add orcus108/app-skills --skill app-paywall-pricing
+```
+
+To install by hand, clone the repo and copy the folders you want from `skills/` into your agent's skills directory. If your app takes uploads instead, each skill is zipped in [`packages/`](packages).
 
 ## Use
 
-Ask normally, for example "why do people download my app but not start a trial?". Claude picks the skill. You can also name one.
+Ask a normal question. Your agent picks the skill from its description.
 
-The skills share a file called `app-brief.md` in your project. `indie-app-coach` creates it, and the others read it so you do not repeat yourself.
+- "Should I build this?"
+- "People download my app but nobody starts a trial. Why?"
+- "What should I charge?"
+- "Apple rejected my app. What now?"
+- "How much can I pay per install without losing money?"
 
-Two scripts run on plain Python 3:
+Not sure what to ask? Start with [`indie-app-coach`](skills/indie-app-coach/SKILL.md). It finds the one thing holding your app back and sends you to the right skill.
 
-```bash
-python3 skills/app-paid-ads/scripts/unit_economics.py --help
-python3 skills/app-metrics-experiments/scripts/sample_size.py --help
+## Skills
+
+### Start
+| Skill | What it does |
+| --- | --- |
+| [`indie-app-coach`](skills/indie-app-coach/SKILL.md) | Finds the current bottleneck and what to do this week |
+| [`app-idea-validation`](skills/app-idea-validation/SKILL.md) | Tests demand before you write code |
+
+### Build
+| Skill | What it does |
+| --- | --- |
+| [`app-mvp-build`](skills/app-mvp-build/SKILL.md) | Cuts scope, picks a stack and plans the first version |
+| [`app-design-craft`](skills/app-design-craft/SKILL.md) | Makes the app look and feel less generic |
+| [`app-onboarding`](skills/app-onboarding/SKILL.md) | Designs the first run, screen by screen |
+| [`app-paywall-pricing`](skills/app-paywall-pricing/SKILL.md) | Sets prices, plans and trials, and writes the paywall |
+
+### Launch
+| Skill | What it does |
+| --- | --- |
+| [`app-store-launch`](skills/app-store-launch/SKILL.md) | Handles the App Store listing, keywords, review and ratings |
+| [`app-launch-campaign`](skills/app-launch-campaign/SKILL.md) | Plans the waitlist, emails, launch day and founding offers |
+
+### Grow
+| Skill | What it does |
+| --- | --- |
+| [`app-reddit-community`](skills/app-reddit-community/SKILL.md) | Finds your first users in communities, without spamming |
+| [`app-short-video`](skills/app-short-video/SKILL.md) | Plans TikToks, Reels and Shorts that lead to installs |
+| [`app-creator-deals`](skills/app-creator-deals/SKILL.md) | Finds, prices and briefs influencers and UGC creators |
+| [`app-search-seo`](skills/app-search-seo/SKILL.md) | Brings in users from Google, YouTube and AI assistants |
+| [`app-paid-ads`](skills/app-paid-ads/SKILL.md) | Checks if you are ready for ads, then plans the spend |
+
+### Improve
+| Skill | What it does |
+| --- | --- |
+| [`app-metrics-experiments`](skills/app-metrics-experiments/SKILL.md) | Finds funnel leaks and designs or reads A/B tests |
+| [`app-user-feedback`](skills/app-user-feedback/SKILL.md) | Turns interviews, reviews and churn into what to build next |
+| [`app-exit`](skills/app-exit/SKILL.md) | Helps you decide whether to keep, pause or sell |
+
+## How they work together
+
+`indie-app-coach` creates an `app-brief.md` in your project with your app, audience, pricing and funnel numbers. The other skills read it, so you explain your app once.
+
+Each skill has a short `SKILL.md` with the workflow. Sources and examples sit in `references/`, and the agent opens them only when needed.
+
+Two skills include a Python script, so the agent calculates instead of guessing. You can run them yourself, with nothing to install beyond Python 3:
+
+```console
+$ python3 skills/app-metrics-experiments/scripts/sample_size.py plan --baseline 0.06 --lift 0.25 --daily-users 80
+Users needed per version: 4,391 (8,782 in total)
+To detect 6.0% -> 7.5% (5% false alarm rate, 80% chance of spotting it)
+Expected length: about 110 days
+Too slow for a split test. Try a bolder change, or watch and interview users instead.
 ```
 
-## Where this comes from
+The other, [`unit_economics.py`](skills/app-paid-ads/scripts/unit_economics.py), works out the most you can pay per download.
 
-- **Interviews:** 162 full videos from the [Starter Story channel](https://www.youtube.com/@starterstory), 29 December 2024 to 27 December 2026. The evidence files paraphrase and link to them. Transcripts are not included, because they belong to the channel.
-- **Apple's rules:** read from Apple's site in December 2026. They change, so check them.
-- **Added judgement:** the workflows, templates, scripts and warnings go beyond the interviews. Each evidence file shows what founders actually said.
+## Where the advice comes from
 
-## Limits
+The interviews are from [Starter Story](https://www.youtube.com/@starterstory), published between December 2024 and December 2026. The evidence files paraphrase them and link to the videos. The App Store rules come from Apple's own site, read in December 2026. The workflows, templates and scripts add judgement beyond the interviews.
 
-- Founders reported their own numbers, captions can mishear them, and only successful people were interviewed.
-- Some popular tactics are deliberately rejected, such as buying followers, coordinated upvotes, asking only happy users for ratings, and copying another app's screens.
-- The skills have not been tested against a set of real tasks yet. Edit them as you learn what works for your apps.
+Know the limits:
+
+- **Survivorship bias.** Only founders who succeeded were interviewed, and they reported their own numbers. Treat tactics as experiments, not proof.
+- **iOS first.** The store skill covers Apple's App Store, not Google Play. Most of the rest applies to any app.
+- **Not benchmarked.** The skills have not been tested against a set of real tasks yet.
+
+Some tactics that founders use are left out on purpose: bought followers, coordinated upvotes, fake proof and hidden prices.
+
+## Contributing
+
+Found something wrong or out of date? [Open an issue](https://github.com/orcus108/app-skills/issues) with a source.
 
 This is an independent project, not affiliated with Starter Story or Apple.
